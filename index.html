@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عاشق السفر</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- إعداد خط Inter كخط أساسي مع دعم جيد للعربية -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Kufi+Arabic:wght@100..900&display=swap');
+        body {
+            font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+            background-color: #f8f9fa; /* خلفية فاتحة قليلاً */
+        }
+        /* إخفاء شريط التمرير عند عرض Lightbox لمنع التمرير الخلفي */
+        .modal-open {
+            overflow: hidden;
+        }
+    </style>
+    <!-- تكوين Tailwind لتمكين استخدام الألوان المخصصة والظلال -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#0077b6', // أزرق داكن (لون السفر)
+                        'secondary-teal': '#00b4d8', // تركواز فاتح
+                        'bg-light': '#f8f9fa',
+                        'text-dark': '#212529',
+                    },
+                    boxShadow: {
+                        '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
+                        'travel': '0 10px 30px rgba(0, 119, 182, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-text-dark">
+
+    <!-- شريط التنقل (Header) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center max-w-7xl">
+            <!-- الشعار -->
+            <a href="#" class="text-2xl font-extrabold text-primary-blue flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 ml-2 text-secondary-teal" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                </svg>
+                عاشق السفر
+            </a>
+            
+            <!-- قائمة التنقل (Desktop) -->
+            <nav class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#hero" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">الرئيسية</a>
+                <a href="#destinations" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">الوجهات</a>
+                <a href="#gallery" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">معرض الصور</a>
+                <a href="#tips" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">نصائح السفر</a>
+                <a href="#contact" class="bg-secondary-teal text-white px-4 py-2 rounded-full hover:bg-primary-blue transition duration-300 shadow-travel">تواصل معنا</a>
+            </nav>
+
+            <!-- زر القائمة (Mobile) -->
+            <button id="menu-button" class="md:hidden text-gray-600 hover:text-primary-blue focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- قائمة التنقل (Mobile Menu) -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4">
+            <a href="#hero" class="block py-2 text-gray-600 hover:text-primary-blue transition duration-300 border-b border-gray-100">الرئيسية</a>
+            <a href="#destinations" class="block py-2 text-gray-600 hover:text-primary-blue transition duration-300 border-b border-gray-100">الوجهات</a>
+            <a href="#gallery" class="block py-2 text-gray-600 hover:text-primary-blue transition duration-300 border-b border-gray-100">معرض الصور</a>
+            <a href="#tips" class="block py-2 text-gray-600 hover:text-primary-blue transition duration-300 border-b border-gray-100">نصائح السفر</a>
+            <a href="#contact" class="block mt-4 text-center bg-secondary-teal text-white px-4 py-2 rounded-full hover:bg-primary-blue transition duration-300">تواصل معنا</a>
+        </nav>
+    </header>
+
+    <!-- قسم البطل (Hero Section) -->
+    <section id="hero" class="relative overflow-hidden bg-primary-blue text-white py-20 md:py-32">
+        <!-- صورة خلفية خفيفة -->
+        <!-- ملاحظة: يمكنك استبدال الرابط أدناه بصورة نمطية حقيقية عالية الجودة -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x1080/0077B6/FFFFFF?text=Travel+Pattern');"></div>
+        
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 flex flex-col md:flex-row items-center">
+            
+            <!-- المحتوى النصي -->
+            <div class="md:w-1/2 text-center md:text-right mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+                    اكتشف العالم بأجمل ألوانه
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8">
+                    مغامرتك القادمة تبدأ هنا. خطط لرحلتك المثالية بكل سهولة وثقة.
+                </p>
+                <a href="#destinations" class="inline-block bg-secondary-teal text-white text-lg font-bold px-8 py-3 rounded-full hover:bg-white hover:text-primary-blue transition duration-500 shadow-xl transform hover:scale-105">
+                    ابدأ رحلتك الآن
+                </a>
+            </div>
+
+            <!-- صورة توضيحية (Placeholder) -->
+            <div class="md:w-1/2 flex justify-center">
+                <!-- هنا يمكنك وضع صورة رئيسية عالية الجودة للموقع. استبدل الرابط أدناه. -->
+                <img src="https://placehold.co/500x350/2E86C1/FFFFFF?text=صورة+رئيسية+للسفر" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/500x350/00B4D8/FFFFFF?text=صورة+توضيحية';"
+                     alt="صورة توضيحية للسفر" 
+                     class="w-full max-w-md h-auto rounded-xl shadow-2xl transform hover:rotate-1 transition duration-500"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوجهات المميزة (Featured Destinations) -->
+    <section id="destinations" class="py-20 bg-bg-light">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-primary-blue">
+                الوجهات السياحية المميزة
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- بطاقة الوجهة 1: دبي -->
+                <div class="bg-white rounded-xl shadow-travel overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <!-- استبدل الرابط أدناه برابط صورة حقيقية لدبي -->
+                    <img src="https://placehold.co/600x400/1ABC9C/FFFFFF?text=دبي+-+برج+خليفة" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/0077B6/FFFFFF?text=دبي';"
+                         alt="دبي" 
+                         class="w-full h-48 object-cover transition duration-500 hover:opacity-90"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">دبي - مدينة المستقبل</h3>
+                        <p class="text-gray-600 mb-4 text-sm">اكتشف روعة الحداثة والتسوق الفاخر والمغامرات الصحراوية في قلب الإمارات.</p>
+                        <a href="#" class="text-secondary-teal hover:text-primary-blue font-semibold flex items-center">
+                            اكتشف المزيد
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة الوجهة 2: باريس -->
+                <div class="bg-white rounded-xl shadow-travel overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <!-- استبدل الرابط أدناه برابط صورة حقيقية لباريس -->
+                    <img src="https://www.google.com/search?sca_esv=bf7843588f50460d&sxsrf=AE3TifMzG3XyfKh2ulo8IljPKIrnFsQTDw:1759226822535&udm=2&fbs=AIIjpHx4shapwgkJUwWNf1STxbS5HPEy_T56EhhrE3XLnKmDvD_mQb0FlE1E7BRIyfyPMnCZCIcaciWMTjXiC0LVsiRjgJAigv3NSBMuH5tv1gR8bqn24y5GiyJjBAI-xKREDotUD6Eu1KQckV2EZS_L4x6bKMwkfwSeGCDq8c71-Uea_vRR4sn0678xHUMdffjdC_RPNFDOYHrhUv9I5tcIsohGPtDDxXmYHmKcKCFd-K4gTcflmz4GbJF-7x6Qa-BLtge2W2MQ&q=travel&sa=X&ved=2ahUKEwigrtjOnoCQAxWsSfEDHSMeM_MQtKgLegQIFBAB&biw=1186&bih=502&dpr=1.62#vhid=jDAHlkcFcWS8xM&vssid=mosaic" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/0077B6/FFFFFF?text=باريس';"
+                         alt="باريس" 
+                         class="w-full h-48 object-cover transition duration-500 hover:opacity-90"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">باريس - عاصمة الرومانسية</h3>
+                        <p class="text-gray-600 mb-4 text-sm">استمتع بسحر الأضواء، والمتاحف العالمية، والمأكولات الفرنسية الشهيرة.</p>
+                        <a href="#" class="text-secondary-teal hover:text-primary-blue font-semibold flex items-center">
+                            اكتشف المزيد
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة الوجهة 3: المالديف -->
+                <div class="bg-white rounded-xl shadow-travel overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <!-- استبدل الرابط أدناه برابط صورة حقيقية للمالديف -->
+                    <img src="https://placehold.co/600x400/E67E22/FFFFFF?text=المالديف+-+شاطئ" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/0077B6/FFFFFF?text=المالديف';"
+                         alt="جزر المالديف" 
+                         class="w-full h-48 object-cover transition duration-500 hover:opacity-90"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">جزر المالديف - جنة استوائية</h3>
+                        <p class="text-gray-600 mb-4 text-sm">استرخِ في أكواخ فوق المياه واستمتع بأروع الشواطئ والغطس.</p>
+                        <a href="#" class="text-secondary-teal hover:text-primary-blue font-semibold flex items-center">
+                            اكتشف المزيد
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الصور (Gallery Section) -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-primary-blue">
+                معرض صور رحلاتنا حول العالم
+            </h2>
+
+            <!-- شبكة الصور (Responsive Grid) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                
+                <!-- الصورة 1: أفق آسيا (سنغافورة) -->
+                <!-- تمت إضافة فئة gallery-item و data-index و data-caption للتفاعل -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="0" data-caption="أفق سنغافورة (Asia Skyline)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/2980B9/FFFFFF?text=Asia+Skyline" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+1';"
+                         alt="أفق سنغافورة" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">أفق سنغافورة</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 2: جبال الألب (سويسرا) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="1" data-caption="سويسرا الخضراء (Mountain View)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/3498DB/FFFFFF?text=Mountain+View" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+2';"
+                         alt="سويسرا الخضراء" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">سويسرا الخضراء</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 3: شاطئ استوائي (المالديف) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="2" data-caption="هدوء المالديف (Tropical Beach)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/16A085/FFFFFF?text=Tropical+Beach" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+3';"
+                         alt="هدوء المالديف" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">هدوء المالديف</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 4: الصحراء الكبرى -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="3" data-caption="مغامرة صحراوية (Desert Sand)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/E67E22/FFFFFF?text=Desert+Sand" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+4';"
+                         alt="مغامرة صحراوية" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">مغامرة صحراوية</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 5: سوق تقليدي (مراكش) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="4" data-caption="أسواق مراكش (Traditional Market)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/8E44AD/FFFFFF?text=Traditional+Market" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+5';"
+                         alt="أسواق مراكش" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">أسواق مراكش</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 6: مبنى تاريخي (روما) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="5" data-caption="جمال روما القديم (Europe Architecture)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/95A5A6/FFFFFF?text=Europe+Architecture" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+6';"
+                         alt="جمال روما القديم" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">جمال روما القديم</p>
+                    </div>
+                </div>
+                
+                <!-- الصورة 7: شلالات طبيعية (المغرب) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="6" data-caption="شلالات أوزود، المغرب (Waterfall)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/1B9E77/FFFFFF?text=Waterfall" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+7';"
+                         alt="شلالات أوزود" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">شلالات أوزود، المغرب</p>
+                    </div>
+                </div>
+
+                <!-- الصورة 8: منظر ليلي للمدينة (طوكيو) -->
+                <div class="gallery-item cursor-pointer group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-[1.03]" data-index="7" data-caption="أضواء طوكيو (City Night)">
+                    <!-- استبدل الرابط التالي برابط الصورة الحقيقية -->
+                    <img src="https://placehold.co/800x600/2C3E50/FFFFFF?text=City+Night" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/0077B6/FFFFFF?text=صورة+8';"
+                         alt="أضواء طوكيو" 
+                         class="w-full h-48 md:h-64 object-cover transition duration-500 group-hover:opacity-80 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center p-4">
+                        <p class="text-white text-sm font-semibold">أضواء طوكيو</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نصائح وإلهام السفر (Tips and Inspiration) -->
+    <section id="tips" class="py-20">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-primary-blue">
+                نصائح وإلهام للسفر
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- بطاقة نصيحة 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-secondary-teal hover:shadow-lg transition duration-300">
+                    <h4 class="text-lg font-bold mb-3 text-primary-blue">كيف تحزم حقيبتك للسفر الخفيف؟</h4>
+                    <p class="text-gray-700 text-sm">تعلم أفضل الحيل لتنظيم أمتعتك وتقليل الوزن لتستمتع برحلة مريحة.</p>
+                    <a href="#" class="text-secondary-teal text-sm font-medium mt-3 inline-block">اقرأ المقال</a>
+                </div>
+
+                <!-- بطاقة نصيحة 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-secondary-teal hover:shadow-lg transition duration-300">
+                    <h4 class="text-lg font-bold mb-3 text-primary-blue">أفضل الأوقات لزيارة جنوب شرق آسيا</h4>
+                    <p class="text-gray-700 text-sm">دليل شامل لتحديد الموسم المناسب لتفادي الأمطار والاستمتاع بالطقس المثالي.</p>
+                    <a href="#" class="text-secondary-teal text-sm font-medium mt-3 inline-block">اقرأ المقال</a>
+                </div>
+
+                <!-- بطاقة نصيحة 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-secondary-teal hover:shadow-lg transition duration-300">
+                    <h4 class="text-lg font-bold mb-3 text-primary-blue">10 طرق لتوفير المال أثناء السفر</h4>
+                    <p class="text-gray-700 text-sm">اكتشف استراتيجيات الحجز الذكية والتنقل الاقتصادي لتجعل سفرك ميسور التكلفة.</p>
+                    <a href="#" class="text-secondary-teal text-sm font-medium mt-3 inline-block">اقرأ المقال</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم دعوة للعمل/الاشتراك (Call to Action) -->
+    <section class="bg-primary-blue text-white py-16">
+        <div class="container mx-auto px-4 max-w-7xl text-center">
+            <h3 class="text-3xl font-bold mb-4">لا تفوت أحدث عروض السفر!</h3>
+            <p class="text-lg mb-8 opacity-90">اشترك في قائمتنا البريدية لتصلك أفضل الوجهات والنصائح حصرياً.</p>
+            
+            <form action="#" class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 md:space-x-reverse">
+                <input type="email" placeholder="أدخل بريدك الإلكتروني هنا" required
+                       class="w-full md:w-1/3 px-6 py-3 rounded-full text-text-dark focus:outline-none focus:ring-2 focus:ring-secondary-teal shadow-lg">
+                <button type="submit" 
+                        class="w-full md:w-auto bg-secondary-teal text-white font-bold px-8 py-3 rounded-full hover:bg-white hover:text-primary-blue transition duration-500 shadow-xl transform hover:scale-105">
+                    اشترك الآن
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer id="contact" class="bg-text-dark text-white py-12">
+        <div class="container mx-auto px-4 max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            
+            <!-- العمود 1: حول الموقع -->
+            <div>
+                <h5 class="text-lg font-bold mb-4 border-b-2 border-secondary-teal pb-2">عاشق السفر</h5>
+                <p class="text-gray-400">نحن منصة متخصصة في تقديم أفضل الإلهام والموارد لتخطيط رحلات لا تُنسى حول العالم.</p>
+            </div>
+
+            <!-- العمود 2: روابط سريعة -->
+            <div>
+                <h5 class="text-lg font-bold mb-4 border-b-2 border-secondary-teal pb-2">روابط سريعة</h5>
+                <ul class="space-y-2">
+                    <li><a href="#destinations" class="text-gray-400 hover:text-secondary-teal transition duration-200">الوجهات</a></li>
+                    <li><a href="#gallery" class="text-gray-400 hover:text-secondary-teal transition duration-200">معرض الصور</a></li>
+                    <li><a href="#tips" class="text-gray-400 hover:text-secondary-teal transition duration-200">المدونة</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-secondary-teal transition duration-200">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+
+            <!-- العمود 3: تواصل معنا -->
+            <div>
+                <h5 class="text-lg font-bold mb-4 border-b-2 border-secondary-teal pb-2">تواصل معنا</h5>
+                <ul class="space-y-2 text-gray-400">
+                    <li>البريد الإلكتروني: info@travel.com</li>
+                    <li>الهاتف: +966 50 123 4567</li>
+                    <li>العنوان: البصرة، العراق</li>
+                </ul>
+            </div>
+
+             <!-- العمود 4: وسائل التواصل -->
+            <div>
+                <h5 class="text-lg font-bold mb-4 border-b-2 border-secondary-teal pb-2">تابعنا</h5>
+                <div class="flex space-x-4 space-x-reverse">
+                    <!-- أيقونة فيسبوك -->
+                    <a href="#" class="text-gray-400 hover:text-secondary-teal transition duration-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm-1 16h2v-6h3l-.422-2h-2.578v-1.19c.148-.288.468-.698 1.144-.698h1.163v-3.729l-3.212.012c-3.153 0-3.585 1.564-3.585 3.336v2.279h-2v2h2v6z"/></svg>
+                    </a>
+                    <!-- أيقونة تويتر -->
+                    <a href="#" class="text-gray-400 hover:text-secondary-teal transition duration-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm3.837 7.749c-.538.238-1.12.404-1.73.479.62-.37 1.092-.958 1.314-1.656-.575.342-1.21.59-1.882.723-.54-.576-1.312-.938-2.176-.938-1.652 0-2.992 1.34-2.992 2.992 0 .234.026.462.078.683-2.486-.124-4.697-1.316-6.175-3.129-.257.442-.405.952-.405 1.503 0 1.037.527 1.956 1.332 2.493-.49-.015-.952-.152-1.353-.374v.038c0 1.45 1.033 2.66 2.404 2.936-.25.067-.513.102-.787.102-.192 0-.378-.019-.56-.053.38 1.194 1.487 2.062 2.793 2.087-1.026.804-2.316 1.284-3.712 1.284-.241 0-.48-.014-.716-.042 1.326.85 2.895 1.349 4.582 1.349 5.49 0 8.491-4.549 8.491-8.484 0-.129-.003-.258-.008-.387.585-.42 1.092-.932 1.498-1.523z"/></svg>
+                    </a>
+                    <!-- أيقونة إنستجرام -->
+                    <a href="#" class="text-gray-400 hover:text-secondary-teal transition duration-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm.001 2.585c-3.141 0-4.453.016-5.467.062-.977.045-1.56.242-2.094.45-.515.203-.984.47-1.455.94-.47.47-.738.94-.94 1.455-.208.534-.405 1.117-.45 2.094-.046 1.014-.062 2.326-.062 5.467s.016 4.453.062 5.467c.045.977.242 1.56.45 2.094.203.515.47 1.028.94 1.455.47.47.94.738 1.455.94.534.208 1.117.405 2.094.45 1.014.046 2.326.062 5.467.062s4.453-.016 5.467-.062c.977-.045 1.56-.242 2.094-.45.515-.203 1.028-.47 1.455-.94.47-.47.738-.94.94-1.455.208-.534.405-1.117.45-2.094.046-1.014.062-2.326.062-5.467s-.016-4.453-.062-5.467c-.045-.977-.242-1.56-.45-2.094-.203-.515-.47-1.028-.94-1.455-.47-.47-.94-.738-1.455-.94-.534-.208-1.117-.405-2.094-.45-1.014-.046-2.326-.062-5.467-.062zm.001 3.5c2.757 0 5 2.243 5 5s-2.243 5-5 5-5-2.243-5-5 2.243-5 5-5zm-5.5 1.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25-1.25-.56-1.25-1.25.56-1.25 1.25-1.25zm5.5 3.5c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- حقوق النشر -->
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-xs">
+            &copy; 2024 عاشق السفر. جميع الحقوق محفوظة. تم التصميم بحب للسفر.
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal Structure - هيكل النافذة المنبثقة -->
+    <!-- Z-[100] لضمان أنها فوق كل شيء، Hidden في البداية -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-95 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        
+        <!-- Close Button -->
+        <button id="lightbox-close" class="absolute top-4 left-4 md:left-8 text-white text-4xl font-light p-2 rounded-full hover:bg-white/20 transition duration-300 focus:outline-none z-20">
+            &times;
+        </button>
+        
+        <!-- Navigation Buttons -->
+        <!-- السابق (يمين الشاشة في RTL) -->
+        <button id="lightbox-prev" class="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 text-white text-5xl opacity-70 hover:opacity-100 transition duration-300 p-4 focus:outline-none z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <!-- التالي (يسار الشاشة في RTL) -->
+        <button id="lightbox-next" class="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 text-white text-5xl opacity-70 hover:opacity-100 transition duration-300 p-4 focus:outline-none z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        <!-- Image Container -->
+        <!-- يتم استخدام max-h-[85vh] لترك مساحة للتعليق (caption) -->
+        <div class="relative w-full h-full flex flex-col items-center justify-center">
+            <img id="lightbox-image" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl transition-transform duration-500">
+            <p id="lightbox-caption" class="text-white text-center mt-4 text-lg font-medium max-w-3xl mx-auto"></p>
+        </div>
+    </div>
+
+
+    <!-- سكريبت التفاعل (للقائمة المنسدلة في الجوال و Lightbox) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // منطق القائمة المنسدلة (Mobile Menu Logic)
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // --- منطق معرض الصور التفاعلي (Lightbox Logic) ---
+            
+            const modal = document.getElementById('lightbox-modal');
+            const modalImage = document.getElementById('lightbox-image');
+            const modalCaption = document.getElementById('lightbox-caption');
+            const closeButton = document.getElementById('lightbox-close');
+            const prevButton = document.getElementById('lightbox-prev');
+            const nextButton = document.getElementById('lightbox-next');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            let currentIndex = 0;
+            const totalImages = galleryItems.length;
+
+            /**
+             * لعرض الصورة الحالية في الـ Lightbox
+             * @param {number} index - مؤشر الصورة المراد عرضها
+             */
+            function showImage(index) {
+                // التأكد من أن المؤشر ضمن الحدود
+                if (index < 0) {
+                    currentIndex = totalImages - 1;
+                } else if (index >= totalImages) {
+                    currentIndex = 0;
+                } else {
+                    currentIndex = index;
+                }
+
+                const currentItem = galleryItems[currentIndex];
+                const imageSrc = currentItem.querySelector('img').src;
+                const imageCaption = currentItem.getAttribute('data-caption');
+
+                // تحديث المصدر والوصف
+                modalImage.src = imageSrc;
+                modalCaption.textContent = imageCaption;
+            }
+
+            /** لفتح الـ Lightbox */
+            function openLightbox(index) {
+                showImage(index);
+                
+                // إظهار المودال وتفعيل التفاعلية
+                modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+                document.body.classList.add('modal-open'); // لمنع التمرير الخلفي
+            }
+
+            /** لإغلاق الـ Lightbox */
+            function closeLightbox() {
+                // إخفاء المودال وتعطيل التفاعلية
+                modal.classList.add('opacity-0');
+                modal.classList.add('pointer-events-none');
+                document.body.classList.remove('modal-open');
+                
+                // إزالة فئة hidden بعد انتهاء الانتقال (لتحسين الأداء)
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); 
+            }
+
+            // إضافة مستمعي الأحداث لفتح الـ Lightbox
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    openLightbox(index);
+                });
+            });
+
+            // مستمع الحدث لزر الإغلاق
+            closeButton.addEventListener('click', closeLightbox);
+
+            // مستمع الحدث للانتقال للصورة التالية
+            nextButton.addEventListener('click', () => {
+                showImage(currentIndex + 1);
+            });
+
+            // مستمع الحدث للانتقال للصورة السابقة
+            prevButton.addEventListener('click', () => {
+                showImage(currentIndex - 1);
+            });
+
+            // إغلاق عند النقر خارج الصورة (على الخلفية المعتمة للمودال)
+            modal.addEventListener('click', (e) => {
+                // التحقق ما إذا كان النقر على خلفية المودال مباشرة وليس على الصورة أو الأزرار
+                if (e.target === modal) {
+                    closeLightbox();
+                }
+            });
+
+            // إغلاق عند الضغط على مفتاح Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
